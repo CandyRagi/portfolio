@@ -1,35 +1,30 @@
 import Image from "next/image";
+import CopyEmail from "@/components/CopyEmail";
+import SiteHeader from "@/components/SiteHeader";
 import { apps, job, links, otherProjects, skills } from "@/data/site";
 
 export default function HomePage() {
   return (
     <>
-      <header className="wrap flex flex-wrap items-center justify-between gap-x-8 pt-4">
-        <p className="font-semibold">Ansh Tiwari</p>
-        <nav aria-label="Main" className="flex flex-wrap gap-x-6">
-          <a className="tap" href="#work">Work</a>
-          <a className="tap" href="#projects">Projects</a>
-          <a className="tap" href="#background">Background</a>
-          <a className="tap" href="#contact">Contact</a>
-        </nav>
-      </header>
+      <SiteHeader />
 
-      <main>
-        <section className="wrap grid items-end gap-x-16 gap-y-10 pt-14 pb-16 md:grid-cols-[minmax(0,1fr)_18rem] md:pt-24 md:pb-20 lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <main id="top">
+        <section className="wrap grid items-end gap-x-16 gap-y-10 pt-10 pb-16 md:grid-cols-[minmax(0,1fr)_18rem] md:pt-20 md:pb-20 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <div>
             <h1 className="text-[clamp(2.125rem,4.9vw,3.75rem)] leading-[1.08]">
-              <span className="block">I’m Ansh Tiwari.</span>
-              <span className="block">I build Android and iOS apps.</span>
+              <span className="line">I’m Ansh Tiwari.</span>
+              <span className="line">I build Android and iOS apps.</span>
             </h1>
             <p className="mt-6 max-w-[56ch] text-lg">
               Right now I’m working on the Rivian app as an intern at{" "}
               {job.company} in Vancouver. I’m also in my fourth year of
               Computer Science at Simon Fraser University.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <a className="button" href={links.resume}>Résumé (PDF)</a>
-              <a className="tap" href={links.github}>GitHub</a>
-              <a className="tap" href={links.linkedin}>LinkedIn</a>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a className="button button-solid" href={links.resume}>Résumé (PDF)</a>
+              <a className="button" href="#projects">See projects</a>
+              <a className="tap mr-2" href={links.github}>GitHub</a>
+              <a className="tap mr-2" href={links.linkedin}>LinkedIn</a>
             </div>
           </div>
           <Image
@@ -39,11 +34,11 @@ export default function HomePage() {
             height={960}
             priority
             sizes="(min-width: 1024px) 22rem, (min-width: 768px) 18rem, 14rem"
-            className="w-56 md:w-full"
+            className="photo w-56 md:w-full"
           />
         </section>
 
-        <section id="work" className="bg-signal text-[#17150f]">
+        <section id="work" className="band text-[#17150f]">
           <div className="wrap grid gap-x-16 gap-y-8 py-14 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:py-20">
             <div>
               <h2 className="text-[clamp(1.75rem,3.2vw,2.5rem)] leading-[1.12]">
@@ -74,40 +69,50 @@ export default function HomePage() {
           <h2 className="text-[clamp(1.75rem,3.2vw,2.5rem)] leading-[1.12]">
             Apps I’ve made
           </h2>
-          <ul className="mt-8 md:mt-10">
-            {apps.map((app) => (
+          <ul className="mt-8 grid gap-x-10 gap-y-14 md:mt-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-y-20">
+            {apps.map((app, index) => (
               <li
                 key={app.name}
-                className="grid grid-cols-[4rem_minmax(0,1fr)] gap-x-5 border-t border-rule py-8 md:grid-cols-[7rem_minmax(0,1fr)_15rem] md:gap-x-10 md:py-10"
+                className={`app ${index % 4 === 0 || index % 4 === 3 ? "lg:col-span-7" : "lg:col-span-5"}`}
               >
-                <Image
-                  src={app.icon}
-                  alt=""
-                  width={256}
-                  height={256}
-                  sizes="7rem"
-                  className="w-16 rounded-[22%] md:w-28"
-                />
-                <div>
+                <div
+                  className="grid h-56 place-items-center md:h-72 lg:h-80"
+                  style={{ backgroundColor: app.field }}
+                >
+                  <Image
+                    src={app.icon}
+                    alt=""
+                    width={256}
+                    height={256}
+                    sizes="8rem"
+                    className="app-icon w-28 rounded-[22%] lg:w-32"
+                  />
+                </div>
+                <div className="mt-5 flex items-baseline justify-between gap-x-6">
                   <h3 className="text-2xl leading-tight">{app.name}</h3>
-                  <p className="mt-1 text-lg leading-snug">{app.summary}</p>
-                  <p className="mt-3 max-w-[62ch] text-soft">{app.detail}</p>
+                  <p className="text-soft tabular-nums">{app.year}</p>
                 </div>
-                <div className="col-start-2 mt-4 text-base md:col-start-3 md:mt-0">
-                  <p>{app.year}</p>
-                  <p className="text-soft">{app.stack}</p>
-                  <ProjectLinks name={app.name} links={app.links} />
-                </div>
+                <p className="mt-1 text-lg leading-snug text-balance">{app.summary}</p>
+                <p className="mt-3 max-w-[62ch] text-soft">{app.detail}</p>
+                <p className="mt-3 text-base">{app.stack}</p>
+                <p className="mt-5 flex flex-wrap gap-3">
+                  {app.links.map((link) => (
+                    <a key={link.href} className="button" href={link.href}>
+                      {link.label}
+                      <span className="sr-only"> for {app.name}</span>
+                    </a>
+                  ))}
+                </p>
               </li>
             ))}
           </ul>
 
-          <h2 className="mt-12 text-2xl md:mt-16">Coursework and other builds</h2>
+          <h2 className="mt-16 text-2xl md:mt-24">Coursework and other builds</h2>
           <ul className="mt-6">
             {otherProjects.map((project) => (
               <li
                 key={project.name}
-                className="grid gap-x-10 border-t border-rule py-4 md:grid-cols-[minmax(0,1fr)_15rem] lg:grid-cols-[12rem_minmax(0,1fr)_15rem_9rem]"
+                className="row grid gap-x-10 py-4 md:grid-cols-[minmax(0,1fr)_15rem] lg:grid-cols-[12rem_minmax(0,1fr)_15rem_9rem]"
               >
                 <h3 className="text-[1.0625rem]">{project.name}</h3>
                 <p className="max-w-[60ch] md:col-start-1 lg:col-start-auto">
@@ -116,7 +121,14 @@ export default function HomePage() {
                 <p className="text-soft md:col-start-2 md:row-start-1 lg:col-start-auto lg:row-start-auto">
                   {project.stack}
                 </p>
-                <ProjectLinks name={project.name} links={project.links} compact />
+                <p className="flex flex-wrap gap-x-5">
+                  {project.links.map((link) => (
+                    <a key={link.href} className="py-1 md:py-0" href={link.href}>
+                      {link.label}
+                      <span className="sr-only"> for {project.name}</span>
+                    </a>
+                  ))}
+                </p>
               </li>
             ))}
           </ul>
@@ -139,7 +151,7 @@ export default function HomePage() {
               {skills.map((skill) => (
                 <div
                   key={skill.name}
-                  className="grid gap-x-6 border-t border-rule py-3 sm:grid-cols-[11rem_minmax(0,1fr)]"
+                  className="row grid gap-x-6 py-3 sm:grid-cols-[11rem_minmax(0,1fr)]"
                 >
                   <dt className="font-semibold">{skill.name}</dt>
                   <dd>{skill.items}</dd>
@@ -150,48 +162,25 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer id="contact" className="bg-[#17150f] text-[#f1eee6]">
+      <footer id="contact" className="closing">
         <div className="wrap py-14 md:py-20">
           <h2 className="max-w-[24ch] text-[clamp(1.75rem,3.2vw,2.5rem)] leading-[1.12]">
             I’m looking for a Summer 2027 internship.
           </h2>
-          <p className="mt-4 max-w-[52ch] text-lg">
-            Email is the best way to reach me.
+          <p className="mt-5 text-lg">
+            Email is the best way to reach me:{" "}
+            <a className="font-semibold" href={`mailto:${links.email}`}>
+              {links.email}
+            </a>
           </p>
-          <div className="mt-6 flex flex-wrap gap-x-8 gap-y-1">
-            <a className="tap font-semibold" href={`mailto:${links.email}`}>{links.email}</a>
-            <a className="tap" href={links.linkedin}>LinkedIn</a>
-            <a className="tap" href={links.github}>GitHub</a>
-            <a className="tap" href={links.resume}>Résumé (PDF)</a>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <CopyEmail email={links.email} />
+            <a className="button" href={links.resume}>Résumé (PDF)</a>
+            <a className="tap mr-2" href={links.linkedin}>LinkedIn</a>
+            <a className="tap mr-2" href={links.github}>GitHub</a>
           </div>
         </div>
       </footer>
     </>
-  );
-}
-
-function ProjectLinks({
-  name,
-  links,
-  compact = false,
-}: {
-  name: string;
-  links: { label: string; href: string }[];
-  compact?: boolean;
-}) {
-  if (links.length === 0) return null;
-  return (
-    <p className={`flex flex-wrap gap-x-5 ${compact ? "" : "mt-1"}`}>
-      {links.map((link) => (
-        <a
-          key={link.href}
-          href={link.href}
-          className={compact ? "py-1 md:py-0" : "tap"}
-        >
-          {link.label}
-          <span className="sr-only"> for {name}</span>
-        </a>
-      ))}
-    </p>
   );
 }

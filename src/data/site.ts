@@ -33,6 +33,8 @@ export type App = {
   name: string;
   year: string;
   icon: string;
+  /** Flat colour behind the icon. */
+  field: string;
   summary: string;
   detail: string;
   stack: string;
@@ -44,6 +46,7 @@ export const apps: App[] = [
     name: "Kataru",
     year: "2025",
     icon: "/images/apps/kataru.png",
+    field: "#6f9bf0",
     summary: "An audiobook player for Android.",
     detail:
       "I got tired of clunky audiobook apps, so I wrote one. It scans a folder for your books, remembers your place in each, and keeps playing with the screen locked. You can control it from a home screen widget.",
@@ -57,6 +60,7 @@ export const apps: App[] = [
     name: "Silo",
     year: "2026",
     icon: "/images/apps/silo.png",
+    field: "#d8c6ff",
     summary: "Your phone as a trackpad, camera and file drop for your PC.",
     detail:
       "An Android app and a Windows app that talk over the local network, with no cloud and no accounts. Files travel over TCP. Discovery, pairing, remote input and camera frames use UDP.",
@@ -73,6 +77,7 @@ export const apps: App[] = [
     name: "Tapzz",
     year: "2026",
     icon: "/images/apps/tapzz.png",
+    field: "#ffd2bd",
     summary: "Share a social profile by tapping two phones together.",
     detail:
       "The other person doesn’t need the app. NFC host card emulation opens your card in their browser. Cards sync through Firebase, and a Wear OS companion lets you share from your wrist.",
@@ -83,6 +88,7 @@ export const apps: App[] = [
     name: "StudySage",
     year: "2025",
     icon: "/images/apps/studysage.png",
+    field: "#43207a",
     summary: "A study app with AI summaries, built by a team of five.",
     detail:
       "I designed the interface: more than 30 screens on a custom Material 3 theme, in light and dark. I also built the NFC module that lets two phones swap notes offline.",
@@ -153,12 +159,6 @@ export const otherProjects: OtherProject[] = [
         href: "https://github.com/manavbansal1/Team-Box-Conquest",
       },
     ],
-  },
-  {
-    name: "Fam App",
-    summary: "A cross-platform music app that connects to Spotify.",
-    stack: "React Native, Expo",
-    links: [{ label: "Code", href: "https://github.com/CandyRagi/fam-app" }],
   },
 ];
 

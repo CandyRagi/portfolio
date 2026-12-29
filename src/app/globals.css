@@ -8,6 +8,8 @@
   --rule: #d9d6cd;
   /* Sampled from the profile photo. Used for the current job and nothing else. */
   --signal: #f2b233;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -24,7 +26,6 @@
   --color-ink: var(--ink);
   --color-soft: var(--soft);
   --color-rule: var(--rule);
-  --color-signal: var(--signal);
   --font-sans: var(--font-archivo), "Helvetica Neue", sans-serif;
 }
 
@@ -32,6 +33,16 @@
   body {
     background: var(--paper);
     color: var(--ink);
+  }
+
+  html {
+    scroll-padding-top: 1rem;
+  }
+
+  @media (min-width: 48rem) {
+    html {
+      scroll-padding-top: 4.25rem;
+    }
   }
 
   h1,
@@ -74,19 +85,282 @@
     min-height: 2.75rem;
   }
 
+  /* Outlined by default, filled when it is the main action. Hover swaps the two,
+     with the fill sliding up from the bottom edge. */
   .button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
     padding-inline: 1.125rem;
-    border-radius: 4px;
+    border-radius: 6px;
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--ink);
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+
+  .button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--ink);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .button-solid {
     background: var(--ink);
     color: var(--paper);
-    font-weight: 600;
+  }
+
+  .button-solid::before {
+    background: var(--paper);
+  }
+
+  @media (hover: hover) {
+    .button:hover {
+      color: var(--paper);
+    }
+
+    .button-solid:hover {
+      color: var(--ink);
+    }
+
+    .button:hover::before {
+      transform: scaleY(1);
+    }
+  }
+
+  .button:active {
+    transform: scale(0.97);
+  }
+
+  .swap {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+
+  .swap[data-on="true"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .site-header {
+    background: var(--paper);
+    border-bottom: 1px solid transparent;
+  }
+
+  @media (min-width: 48rem) {
+    .site-header {
+      position: sticky;
+      top: 0;
+      height: 4.25rem;
+      z-index: 10;
+    }
+
+    .site-header[data-scrolled="true"] {
+      border-color: var(--rule);
+    }
+  }
+
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
     text-decoration: none;
   }
 
-  .button:hover {
-    background: color-mix(in oklab, var(--ink) 84%, var(--paper));
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0.5rem;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .nav-link[aria-current]::after {
+    transform: scaleX(1);
+  }
+
+  @media (hover: hover) {
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+  }
+
+  .line {
+    display: block;
+  }
+
+  /* The colour is its own layer so it can sweep in behind text that stays put. */
+  .band {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .band::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--signal);
+    transform-origin: left;
+  }
+
+  /* A list row whose top rule darkens from the left on hover. */
+  .row {
+    position: relative;
+  }
+
+  .row::before,
+  .row::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: var(--rule);
+    transform-origin: left;
+  }
+
+  .row::after {
+    background: var(--ink);
+    transform: scaleX(0);
+  }
+
+  @media (hover: hover) {
+    .row:hover::after {
+      transform: scaleX(1);
+    }
+  }
+
+  /* Dark in both themes, so it carries its own ink and paper. */
+  .closing {
+    --ink: #f1eee6;
+    --paper: #17150f;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .closing {
+      border-top: 1px solid var(--rule);
+    }
+  }
+}
+
+/* All movement lives here, so people who ask for less motion get none of it. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .button {
+    transition:
+      color 180ms var(--ease-out),
+      transform 120ms var(--ease-out);
+  }
+
+  .button::before {
+    transition: transform 240ms var(--ease-out);
+  }
+
+  .swap {
+    transition:
+      opacity 180ms var(--ease-out),
+      transform 180ms var(--ease-out);
+  }
+
+  .site-header {
+    transition: border-color 200ms linear;
+  }
+
+  .nav-link::after {
+    transition: transform 260ms var(--ease-out);
+  }
+
+  .row::after {
+    transition: transform 420ms var(--ease-out);
+  }
+
+  .app-icon {
+    transition: transform 320ms var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .app:hover .app-icon {
+      transform: translateY(-6px) scale(1.05);
+    }
+  }
+
+  /* On load: the headline rises line by line, the photo wipes open and the
+     yellow band sweeps across. */
+  .line {
+    animation: line-in 700ms var(--ease-out) both;
+  }
+
+  .line + .line {
+    animation-delay: 90ms;
+  }
+
+  .photo {
+    animation: wipe-in 800ms var(--ease-out) 160ms both;
+  }
+
+  .band::before {
+    animation: sweep-in 900ms var(--ease-out) 240ms both;
+  }
+
+  /* On scroll: list rules draw in from the left. Browsers without scroll
+     timelines simply show the finished state. */
+  @supports (animation-timeline: view()) {
+    .row::before {
+      animation: sweep-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+  }
+}
+
+@keyframes line-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(45%);
+  }
+  to {
+    clip-path: inset(-0.2em 0);
+    transform: none;
+  }
+}
+
+@keyframes wipe-in {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes sweep-in {
+  from {
+    transform: scaleX(0);
   }
 }
