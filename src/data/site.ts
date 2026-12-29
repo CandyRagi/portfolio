@@ -10,11 +10,15 @@ export const job = {
   company: "Rivian and Volkswagen Group Technologies",
   place: "Vancouver, BC",
   dates: "Fall 2026 to Spring 2027",
-  lead: "I owned Holiday Mode in the Rivian app on both iOS and Android. I connected each app to live vehicle signals and changed the backend signals behind them. It reached customers in December 2026.",
+  lead: "I owned Holiday Mode in the Rivian app on both iOS and Android. I’m currently working on two major customer-facing features on the Android side.",
   work: [
     {
+      name: "Holiday Mode",
+      text: "Connected both apps to live vehicle signals and changed the backend signals behind them. It reached customers in December 2026.",
+    },
+    {
       name: "New features",
-      text: "Building the Android side of two customer-facing features that haven’t launched yet, one from a backend contract and one from a proto spec.",
+      text: "Building one against a backend contract and the other from a proto spec. Neither has launched yet.",
     },
     {
       name: "Migration",
