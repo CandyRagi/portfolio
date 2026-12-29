@@ -53,20 +53,18 @@ export default function HomePage() {
               <p>{job.place}</p>
               <p>{job.dates}</p>
             </div>
-            <div>
-              <p className="text-xl leading-normal md:text-[1.375rem]">{job.lead}</p>
-              <dl className="mt-8">
-                {job.work.map((item) => (
-                  <div
-                    key={item.name}
-                    className="grid gap-x-6 border-t border-[#17150f]/35 py-4 sm:grid-cols-[8.5rem_minmax(0,1fr)]"
-                  >
-                    <dt className="font-semibold">{item.name}</dt>
-                    <dd>{item.text}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            <p className="text-xl leading-normal md:text-[1.375rem]">{job.lead}</p>
+            <dl className="grid gap-x-16 md:col-span-2 md:grid-cols-2">
+              {job.work.map((item) => (
+                <div
+                  key={item.name}
+                  className="grid content-start gap-x-6 border-t border-[#17150f]/35 py-4 lg:grid-cols-[8.5rem_minmax(0,1fr)]"
+                >
+                  <dt className="font-semibold">{item.name}</dt>
+                  <dd>{item.text}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
