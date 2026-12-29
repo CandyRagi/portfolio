@@ -19,7 +19,7 @@ export default function HomePage() {
           <div>
             <h1 className="text-[clamp(2.125rem,4.9vw,3.75rem)] leading-[1.08]">
               <span className="block">I’m Ansh Tiwari.</span>
-              <span className="block">I build Android and iOS apps.</span>
+              <span className="block">I build mobile apps.</span>
             </h1>
             <p className="mt-6 max-w-[56ch] text-lg">
               Right now I’m working on the Rivian app as an intern at{" "}
