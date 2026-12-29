@@ -9,7 +9,6 @@ Live at [candyragi.info](https://www.candyragi.info)
 - Next.js
 - TypeScript
 - Tailwind CSS
-- Framer Motion
 
 ## Getting Started
 

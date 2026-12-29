@@ -1,211 +1,92 @@
 @import "tailwindcss";
-@import url('https://fonts.cdnfonts.com/css/valorant');
-
-@font-face {
-  font-family: 'Valorant';
-  src: url('/fonts/Valorant-Font.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-}
 
 :root {
-  --background: #000000;
-  --foreground: #ffffff;
+  color-scheme: light dark;
+  --paper: #ffffff;
+  --ink: #17150f;
+  --soft: #5b574d;
+  --rule: #d9d6cd;
+  /* Sampled from the profile photo. Used for the current job and nothing else. */
+  --signal: #f2b233;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #000000;
-    --foreground: #ffffff;
+    --paper: #181713;
+    --ink: #f1eee6;
+    --soft: #b0aa9c;
+    --rule: #3a372f;
   }
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-rule: var(--rule);
+  --color-signal: var(--signal);
+  --font-sans: var(--font-archivo), "Helvetica Neue", sans-serif;
 }
 
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: 'Valorant Font', 'VALORANT', sans-serif !important;
-  min-height: 100vh;
-  overflow-x: hidden;
-  cursor: url("/images/crosshair.png") 16 16, crosshair;
-}
-
-/* Premium Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.3);
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #dc2626, #7c3aed);
-  border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #ef4444, #8b5cf6);
-}
-
-/* Firefox scrollbar */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #dc2626 rgba(0, 0, 0, 0.3);
-}
-
-/* Selection highlight */
-::selection {
-  background: #dc2626;
-  color: white;
-}
-
-/* ===== Animation Keyframes ===== */
-
-/* Pulse glow effect */
-@keyframes pulse-glow {
-
-  0%,
-  100% {
-    box-shadow: 0 0 20px rgba(220, 38, 38, 0.3);
+@layer base {
+  body {
+    background: var(--paper);
+    color: var(--ink);
   }
 
-  50% {
-    box-shadow: 0 0 40px rgba(220, 38, 38, 0.6), 0 0 60px rgba(220, 38, 38, 0.3);
+  h1,
+  h2,
+  h3 {
+    font-stretch: 116%;
+    font-weight: 650;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+
+  a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
   }
 }
 
-/* Shimmer sweep effect */
-@keyframes shimmer {
-  0% {
-    transform: translateX(-100%);
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
   }
 
-  100% {
-    transform: translateX(100%);
-  }
-}
-
-/* Floating animation */
-@keyframes float {
-
-  0%,
-  100% {
-    transform: translateY(0px);
+  /* Links that stand on their own get a full-size tap target. */
+  .tap {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
   }
 
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-/* Subtle breathing scale */
-@keyframes breathe {
-
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.6;
+  .button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 1.125rem;
+    border-radius: 4px;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 600;
+    text-decoration: none;
   }
 
-  50% {
-    transform: scale(1.05);
-    opacity: 0.8;
+  .button:hover {
+    background: color-mix(in oklab, var(--ink) 84%, var(--paper));
   }
-}
-
-/* Text gradient animation */
-@keyframes gradient-shift {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-/* Glitch effect */
-@keyframes glitch {
-
-  0%,
-  90%,
-  100% {
-    transform: translate(0);
-    text-shadow: none;
-  }
-
-  92% {
-    transform: translate(-2px, 1px);
-    text-shadow: 2px 0 #dc2626, -2px 0 #7c3aed;
-  }
-
-  94% {
-    transform: translate(2px, -1px);
-    text-shadow: -2px 0 #dc2626, 2px 0 #7c3aed;
-  }
-
-  96% {
-    transform: translate(-1px, 2px);
-    text-shadow: 1px 0 #dc2626, -1px 0 #7c3aed;
-  }
-
-  98% {
-    transform: translate(1px, -2px);
-    text-shadow: -1px 0 #dc2626, 1px 0 #7c3aed;
-  }
-}
-
-/* ===== Animation Utility Classes ===== */
-
-.animate-pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
-}
-
-.animate-float {
-  animation: float 3s ease-in-out infinite;
-}
-
-.animate-breathe {
-  animation: breathe 4s ease-in-out infinite;
-}
-
-.animate-shimmer {
-  animation: shimmer 2s ease-in-out infinite;
-}
-
-.animate-glitch:hover {
-  animation: glitch 0.5s ease-in-out;
-}
-
-/* Gradient text with animation */
-.gradient-text {
-  background: linear-gradient(90deg, #dc2626, #f97316, #dc2626);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: gradient-shift 3s ease infinite;
-}
-
-/* 3D Card tilt base */
-.card-3d {
-  transform-style: preserve-3d;
-  perspective: 1000px;
-}
-
-/* Smooth transitions for all interactive elements */
-a,
-button,
-[role="button"] {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }

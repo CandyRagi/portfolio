@@ -1,38 +1,30 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
+  axes: ["wdth"],
 });
 
-<link
-  rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-/>
-
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const title = "Ansh Tiwari, mobile software engineer";
+const description =
+  "Mobile software engineering intern at Rivian and Volkswagen Group Technologies, and Computer Science student at Simon Fraser University.";
 
 export const metadata: Metadata = {
-  title: "Ansh Tiwari",
-  description: "This is Ansh Tiwari's Portfolio",
+  metadataBase: new URL("https://www.candyragi.info"),
+  title,
+  description,
+  openGraph: { title, description, url: "/", type: "website" },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+    <html lang="en" className={archivo.variable}>
+      <body className="font-sans text-[1.0625rem] leading-relaxed antialiased">
         {children}
       </body>
     </html>
